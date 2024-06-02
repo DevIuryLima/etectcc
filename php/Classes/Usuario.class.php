@@ -20,38 +20,6 @@ require 'config.php';
                 echo "<h3> INDISPONÍVEL. Tente mais tarde</h3><br>";
             }
         }
-        
-
-        public function getId(){
-            return $this->id;
-        }
-
-        public function getNome(){
-            return $this->nome;
-        }
-
-        public function getEmail(){
-            return $this->email;
-        }
-        public function getSenha(){
-            return $this->senha;
-        }
-
-        public function setId($id){
-            $this->id = $id;
-        }
-
-        public function setNome($nome){
-            $this->nome = $nome;
-        }
-
-        public function setEmail($email){
-            $this->email = $email;
-        }
-
-        public function setSenha($senha){
-            $this->senha = $senha;
-        }
 
         public function inserirUsuario ($nome, $email, $senha){
             $sql = "INSERT INTO usuarios SET nome= :n, email= :e, senha= :s";

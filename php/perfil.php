@@ -3,8 +3,6 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="css/inicial.css">
-    <link rel="stylesheet" href="css/padrao.css">
     <title>Página de Perfil</title>
 </head>
 <body>
@@ -48,7 +46,22 @@
             </div>
 
         <!-- Área de posts e campeonatos -->
-        <div class="post"></div>
+        <div>
+            <textarea name="post" id="post" placeholder="..."></textarea>
+            <input id="btnPost" type="submit" value="Postar">
+        </div>
+
+        <div id="posts">
+            <div>
+                <img>
+            </div>
+            <div>
+                <div>
+                    Post <br><br>
+                    <a href="">Curtir</a><a href="">Comentar</a>
+                </div>
+            </div>
+        </div>
 
     </div>
 </body>

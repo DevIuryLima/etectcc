@@ -1,11 +1,18 @@
+<?php
+if($_SERVER['REQUEST_METHOD'] == 'POST'){
+    echo "<pre>";
+    print_r($_POST);
+    echo "</pre>";
+}
+
+?>
+
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script src="../js/acesso.js"></script>
-    <link rel="stylesheet" href="../css/estiloPrincipal.css">
-    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
     <title>CHAMPIONS | Cadastro</title>
 </head>
 <body>
@@ -66,7 +73,7 @@
                         </div>
                         <div class="input">
                             <span class="icon"><i class='bx bxs-lock-alt'></i></span>
-                            <input type="password" name="senha" required>
+                            <input type="password" name="senha2" required>
                             <label>Confirme a Senha</label>   
                         </div>
 
