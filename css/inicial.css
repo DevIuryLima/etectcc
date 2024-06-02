@@ -1,0 +1,84 @@
+body {
+    min-height: 100vh;
+    background: url('../img/city.gif');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+.logo { /*logo*/
+    font-size: 32px;
+    color: white;
+    text-decoration: none;
+    font-weight: 700;
+    pointer-events: none;
+    text-shadow: 0.1em 0.1em #333;
+}
+
+.nav a { /*links navegação*/
+    font-size: 18px;
+    color: white;
+    text-decoration: none;
+    font-weight: 500px;
+    margin: 40px;
+}
+
+
+
+.card {  
+    position: fixed;
+    top: 0;
+    left: 0%;
+    width: 450px;
+    height: 100%;
+    background: transparent;
+    backdrop-filter: blur(15px);
+    box-shadow: -1px 0 10px rgba(0, 0, 0, .2);
+    border-left: 2px solid rgba(255, 255, 255, .1);
+    border-radius: 10px;
+    margin-top: 20px;
+    z-index: 1;
+    display: flex;  
+    justify-content: center;
+    flex-direction: column;
+    padding: 0 40px;
+
+}
+
+
+.card .lll a {
+    display: inline-flex;
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+    height: 50px;
+    background: transparent;
+    border: 2px solid white;
+    margin: 10px 0;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, .2);
+    border-radius: 40px;
+    color: white;
+    text-decoration: none;
+    transition: .5s;
+}
+
+.nome {
+    font-size: 18px;
+    color: white;
+    text-decoration: none;
+}
+
+
+.img {
+    display: flex;
+    justify-content: center;
+    margin-top: 10px;
+}
+
+.foto {
+    width: 150px;
+    height: 150px;
+    border-radius: 50px;
+    margin-top: 20px;
+}
+
