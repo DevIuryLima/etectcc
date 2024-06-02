@@ -21,6 +21,7 @@ require 'config.php';
             }
         }
 
+
         public function inserirUsuario ($nome, $email, $senha){
             $sql = "INSERT INTO usuarios SET nome= :n, email= :e, senha= :s";
             

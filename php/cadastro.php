@@ -1,8 +1,24 @@
 <?php
+include("Classes/Cadastro.class.php");
+    $nome = "";
+    $sobrenome = "";
+    $email = "";
+
 if($_SERVER['REQUEST_METHOD'] == 'POST'){
-    echo "<pre>";
-    print_r($_POST);
-    echo "</pre>";
+    $cadastro = new Cadastro() ;
+    $resultado = $cadastro -> validar($_POST);
+    
+    if($resultado != ""){
+        echo "<div>";
+        echo "Os seguintes erros ocorreram<br>";
+        echo $resultado;
+        echo "</div>";
+    }else{
+        header( "Location: login.php");
+    }
+    $nome = $_POST['nome'];
+    $sobrenome = $_POST['sobrenome'];
+    $email = $_POST['email'];
 }
 
 ?>
@@ -43,12 +59,12 @@ if($_SERVER['REQUEST_METHOD'] == 'POST'){
 
                         <div class="input">
                             <span class="icon"><i class='bx bxs-user'></i></span>
-                            <input type="text" name="nome" required>
+                            <input value="<?php echo $nome ?>" type="text" name="nome" required>
                             <label>Nome</label>   
                         </div>
                         <div class="input">
                             <span class="icon"><i class='bx bxs-user'></i></span>
-                            <input type="text" name="sobrenome" required>
+                            <input value="<?php echo $sobrenome ?>" type="text" name="sobrenome" required>
                             <label>Sobrenome</label>   
                         </div>
                         <div class="input">
@@ -62,7 +78,7 @@ if($_SERVER['REQUEST_METHOD'] == 'POST'){
                         </div>                                                                                
                         <div class="input">
                             <span class="icon"><i class='bx bxs-envelope'></i></span>
-                            <input type="email" name="email" required>
+                            <input value="<?php echo $email ?>" type="email" name="email" required>
                             <label>E-mail</label>   
                         </div>
                         
@@ -82,7 +98,7 @@ if($_SERVER['REQUEST_METHOD'] == 'POST'){
                             <a href="#">Esqueceu sua senha?</a>
                         </div>
 
-                        <button type="submit" name='btnCriar' class="btn">Criar Conta</button>
+                        <button type="submit" class="btn">Criar Conta</button>
 
                         <div class="link">
                             <p>Já tem uma conta? <a href="#" class="linkLogin">Iniciar Sessão</a></p>

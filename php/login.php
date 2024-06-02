@@ -1,3 +1,27 @@
+<?php
+session_start();
+include("Classes/Login.class.php");
+    $email = "";
+    $senha = "";
+
+if($_SERVER['REQUEST_METHOD'] == 'POST'){
+    $login = new Login() ;
+    $resultado = $login -> validar($_POST);
+    
+    if($resultado != ""){
+        echo "<div>";
+        echo "Os seguintes erros ocorreram<br>";
+        echo $resultado;
+        echo "</div>";
+    }else{
+        header( "Location: index.php");
+    }
+    $email = $_POST['email'];
+    $senha = $_POST['senha'];
+}
+
+?>
+
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
@@ -34,7 +58,7 @@
 
                         <div class="input">
                             <span class="icon"><i class='bx bxs-envelope'></i></span>
-                            <input type="email" name="email" required>
+                            <input value="<?php echo $email ?>" type="email" name="email" required>
                             <label>E-mail</label>   
                         </div>
                         
@@ -49,7 +73,7 @@
                             <a href="#">Esqueceu sua senha?</a>
                         </div>
 
-                        <button type="submit" name='btnEntrar' class="btn">Entrar</button>
+                        <button type="submit" class="btn">Entrar</button>
 
                         <div class="link">
                             <p>Não tem uma conta? <a href="#" class="linkInsc">Criar Conta</a></p>
