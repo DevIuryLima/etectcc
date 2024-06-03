@@ -1,7 +1,14 @@
         <div class="card">
             <div class="img">
+                <?php
+                $imagem ="";
+                if(file_exists($dados_usuario['imagem'])){
+                    $imagem = $dados_usuario['imagem'];
+                }
+                ?>
+
                 <a href = "editarPerfil.php">
-                <img class="foto" src= <?php echo $dados_usuario[8] ?> alt="foto"></img>
+                <img class="foto" src= <?php echo $imagem ?> alt="foto"></img>
                 </a>
             </div>
 
@@ -14,7 +21,7 @@
 
             <ul>
               <div class="img">
-                  <a href="editarPerfil.php"> <img class = "foto" src = <?php echo $dados_usuario[8] ?> alt = "foto"> </a>
+                  <a href="editarPerfil.php"> <img class = "foto" src = <?php echo $imagem ?> alt = "foto"> </a>
               </div>
 
               <div class="nome">

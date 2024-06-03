@@ -10,31 +10,40 @@
 
     //Checa se algo já foi enviado
     if($_SERVER['REQUEST_METHOD'] == "POST"){
-        echo "<pre>";
-        print_r($_POST);
-        echo "</pre>";
-        echo "<pre>";
-        print_r($_FILES);
-        echo "</pre>";
-
         if(isset($_FILES['file']['name']) && $_FILES['file']['name'] !=""){
         $filename = "uploads/". $_FILES['file']['name'];
         move_uploaded_file($_FILES['file']['tmp_name'], $filename );
             if(file_exists($filename)){
-                $nome= $_POST['nome'];
-                $sobrenome= $_POST['sobrenome'];
-                $interesse= $_POST['interesse'];
-                $biografia= $_POST['biografia'];
-                $usuarioId = $dados_usuario['usuarioId'];
-                $query = "UPDATE usuarios SET imagem = '$filename', nome= '$nome', sobrenome='$sobrenome', interesse='$interesse', biografia='$biografia' WHERE usuarioId = '$usuarioId' limit 1";
-                $conexao = new Conexao();
-                $conexao->salvarDb($query); 
+
+                if($_FILES['file']['type'] == "image/jpeg" || 
+                $_FILES['file']['type'] == "image/jpg" ||
+                $_FILES['file']['type'] == "image/png" ||
+                $_FILES['file']['type'] == "image/gif") {
+                    $tamanhoPermitido = (1024 * 1024) * 3;
+                    if($_FILES['file']['size'] <= $tamanhoPermitido){
+                        //Tudo está correto
+                        $nome= $_POST['nome'];
+                        $sobrenome= $_POST['sobrenome'];
+                        $interesse= $_POST['interesse'];
+                        $biografia= addslashes($_POST['biografia']);
+                        $usuarioId = $dados_usuario['usuarioId'];
+                        $query = "UPDATE usuarios SET imagem = '$filename', nome= '$nome', sobrenome='$sobrenome', interesse='$interesse', biografia='$biografia' WHERE usuarioId = '$usuarioId' limit 1";
+                        $conexao = new Conexao();
+                        $conexao->salvarDb($query);
+                        
+                        header("Location: index.php");
+                    }else{
+                        echo "<div>";
+                        echo "<script>alert('Imagem muito grande, máximo de 3MB')</script>";
+                        echo "</div>";
+                    }
+                }
             }
         }else{
             echo "<div>";
             echo "<script>alert('Formato de imagem inválido')</script>";
             echo "</div>";}
-        }
+    }
     
         
 
