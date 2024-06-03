@@ -101,7 +101,7 @@ if($_SERVER['REQUEST_METHOD'] == 'POST'){
                         <button type="submit" class="btn">Criar Conta</button>
 
                         <div class="link">
-                            <p>Já tem uma conta? <a href="#" class="linkLogin">Iniciar Sessão</a></p>
+                            <p>Já tem uma conta? <a href="login.php" class="linkLogin">Iniciar Sessão</a></p>
                         </div>
 
                     </form>

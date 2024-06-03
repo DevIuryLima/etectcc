@@ -75,7 +75,7 @@ if($_SERVER['REQUEST_METHOD'] == 'POST'){
                         <button type="submit" class="btn">Entrar</button>
 
                         <div class="link">
-                            <p>Não tem uma conta? <a href="#" class="linkInsc">Criar Conta</a></p>
+                            <p>Não tem uma conta? <a href="cadastro.php" class="linkInsc">Criar Conta</a></p>
                         </div>
 
                     </form>

@@ -58,7 +58,10 @@ class Cadastro{
         $senha = $dados['senha'];
         $usuarioId = $this->criarUsuarioId();
         $usuarioUrl = "user". $usuarioId;
-        $imagem = "";
+        if($genero == "Masculino"){$imagem = "../img/user_male.jpg";
+        }elseif($genero == "Feminino"){$imagem = "../img/user_female.jpg";
+        }else{$imagem = "../img/img/avatarpadrao.png";
+        }
         $biografia = ""; 
 
         $sql = "INSERT INTO usuarios SET nome= :n, sobrenome= :sn, genero= :g, email= :e, senha= :s, usuarioId= :ui, usuarioUrl= :uu, imagem= :i, biografia = :b";

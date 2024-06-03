@@ -1,5 +1,4 @@
 <?php
-    include("Cadastro.class.php");
     class Usuario{
         private $pdo;
 
@@ -26,5 +25,17 @@
             }else{
                 return false;
             }
+        }
+
+        public function lerUsuario($id){
+            $sql = $this->pdo->prepare("SELECT * FROM usuarios WHERE usuarioId = '$id' limit 1");
+            $sql->execute();
+            $result = $sql->fetchAll();
+            if($result){
+                return $result[0];
+            }else{
+                return false;
+            }
+            
         }
     }    
