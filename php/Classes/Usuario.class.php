@@ -50,4 +50,31 @@
             }
             
         }
+
+        public function editarPerfil($dados, $imagem){
+            $updateArquivos = "UPDATE usuarios SET nome = :n, sobrenome=:sn, imagem = :img, interesse= :i, biografia = :b WHERE usuarioId = :ui";
+                $id = $dados['usuarioId'];
+                $nome = $dados['nome'];
+                $sobrenome = $dados['sobrenome'];
+                $imagem = $dados['imagem'];
+                $interesse = $dados['interesse'];
+                $biografia = $dados['biografia'];
+                $sql = $this->pdo->prepare($updateArquivos);
+                $sql->bindValue(':ui', $id);
+                $sql->bindValue(':n', $nome);
+                $sql->bindValue(':sn', $sobrenome);
+                $sql->bindValue(':img', $imagem);
+                $sql->bindValue(':i', $interesse);
+                $sql->bindValue(':b', $biografia);
+                $sql->execute();
+                $contar = $sql->rowCount();
+
+                if($contar>0){
+                    echo "<script> alert('Os dados foram atualizados!!') </script>";
+                        
+                }else{
+                    echo "<script> alert('Não foi possível alterar os dados!!') </script>";
+                }
+        }
+
     }    

@@ -1,0 +1,116 @@
+<?php
+    session_start();
+    require("Classes/Login.class.php");
+    require("Classes/Usuario.class.php");
+    require("Classes/Post.class.php");
+    require("Classes/Conexao.class.php");
+    //Verifica Login
+    $login = new Login();
+    $dados_usuario = $login->check_login($_SESSION['champions_id']);
+
+    //Checa se algo já foi enviado
+    if($_SERVER['REQUEST_METHOD'] == "POST"){
+        echo "<pre>";
+        print_r($_POST);
+        echo "</pre>";
+        echo "<pre>";
+        print_r($_FILES);
+        echo "</pre>";
+
+        if(isset($_FILES['file']['name']) && $_FILES['file']['name'] !=""){
+        $filename = "uploads/". $_FILES['file']['name'];
+        move_uploaded_file($_FILES['file']['tmp_name'], $filename );
+            if(file_exists($filename)){
+                $nome= $_POST['nome'];
+                $sobrenome= $_POST['sobrenome'];
+                $interesse= $_POST['interesse'];
+                $biografia= $_POST['biografia'];
+                $usuarioId = $dados_usuario['usuarioId'];
+                $query = "UPDATE usuarios SET imagem = '$filename', nome= '$nome', sobrenome='$sobrenome', interesse='$interesse', biografia='$biografia' WHERE usuarioId = '$usuarioId' limit 1";
+                $conexao = new Conexao();
+                $conexao->salvarDb($query); 
+            }
+        }else{
+            echo "<div>";
+            echo "<script>alert('Formato de imagem inválido')</script>";
+            echo "</div>";}
+        }
+    
+        
+
+?>
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar Perfil</title>
+</head>
+<body>
+
+<div class="container">
+    <header class="cab">
+
+        <!-- Barra do topo -->
+        <form action="/pesquisar">
+            <input type="text" name="pesquisa" placeholder="Digite sua pesquisa">
+            <button type="submit">Pesquisar</button>
+        </form> 
+
+        <nav class="nav">
+            <a href="index.php">Inicio</a>
+            <a href="amigos.php">Amigos</a>
+            <a href="#">Equipes</a>
+            <a href="#">Campeonatos</a>
+        </nav>
+
+        <nav class="nav2">
+            <button>Mensagens</button>
+            <a href="deslogar.php"><button> Sair  </button></a>
+        </nav>
+
+    </header>
+
+        <!-- Barra Lateral -->
+        <?php
+        include("barraLateral.php");
+        ?>
+        <!-- Formulário de posts -->
+        <div id="form_post">
+            <form method="post" enctype="multipart/form-data">
+
+            <div class="input">
+                <input type="name" name="nome" id="nome" required>
+                <label>Nome</label>   
+            </div>
+
+            <div class="input">
+                <input type="name" name="sobrenome" id="nome" required>
+                <label>Sobrenome</label>   
+            </div>
+
+            <div class="input">
+                <input type="text" name="interesse" required>
+                <label>Jogos/Esportes</label>   
+            </div>
+
+            <div class="input">
+                <input type="text" name="biografia" required>
+                <label>Sobre Mim</label>   
+            </div>
+
+            <div class="input">
+                <label for="avatar">Editar Foto De Perfil</label>
+                <input type= "file" name="file" id="foto">
+                
+            </div>
+
+            <button type="submit" class="btnatt">Atualizar Informações</button>
+
+            </form>
+        </div>
+
+
+</body>
+</html>

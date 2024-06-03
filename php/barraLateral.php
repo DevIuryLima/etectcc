@@ -1,7 +1,6 @@
-        <!-- Barra Lateral -->
         <div class="card">
             <div class="img">
-                <a href = "pagina_perfil.php">
+                <a href = "editarPerfil.php">
                 <img class="foto" src= <?php echo $dados_usuario[8] ?> alt="foto"></img>
                 </a>
             </div>
@@ -15,7 +14,7 @@
 
             <ul>
               <div class="img">
-                  <a href="pagina_perfil.php"> <img class = "foto" src = <?php echo $dados_usuario[8] ?> alt = "foto"> </a>
+                  <a href="editarPerfil.php"> <img class = "foto" src = <?php echo $dados_usuario[8] ?> alt = "foto"> </a>
               </div>
 
               <div class="nome">
