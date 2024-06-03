@@ -1,33 +1,12 @@
 <?php
     session_start();
-    include("Classes/Login.class.php");
-    include("Classes/Usuario.class.php");
-    include("Classes/Post.class.php");
+    require("Classes/Login.class.php");
+    require("Classes/Usuario.class.php");
+    require("Classes/Post.class.php");
 
-    //Checar Login
-    if(isset($_SESSION['champions_id']) && is_numeric($_SESSION['champions_id'])){
-        $id = $_SESSION['champions_id'];
-        $login = new Login();
-        $resultado = $login->check_login($id);
-
-        if($resultado){
-            //Ler dados do usuário
-            $usuario = new Usuario();
-            $dados_usuario = $usuario->lerDados($id);
-
-            if(!$dados_usuario){
-                header("Location:login.php");
-                die(); 
-            }
-        }else{
-            header("Location:login.php");
-            die();
-        }
-    }else{
-        header("Location:login.php");
-        die();
-    }
-
+    //isset($_SESSION['champions_id']);
+    $login = new Login();
+    $dados_usuario = $login->check_login($_SESSION['champions_id']);
     //Add post no banco de dados
     if($_SERVER['REQUEST_METHOD'] == "POST"){
         $post = new Post();
@@ -56,6 +35,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/estiloPrincipal.css">
+    <link rel="stylesheet" href="/css/inicial.css">
+    <link rel="stylesheet"href="/css/perfil.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <script defer src="js/inicial.js"></script>
     <title>Página de Perfil</title>
 </head>
 <body>
@@ -70,10 +54,10 @@
         </form> 
 
         <nav class="nav">
-            <a href="inicial.php">Inicio</a>
-            <a href="#">Amigos</a>
-            <a href="#">Equipes</a>
-            <a href="#">Campeonatos</a>
+            <a href="index.php">Inicio</a>
+            <a href="amigos.php">Amigos</a>
+            <a href="equipes.php">Equipes</a>
+            <a href="campeonatos.php">Campeonatos</a>
         </nav>
 
         <nav class="nav2">
@@ -84,28 +68,18 @@
     </header>
 
         <!-- Barra Lateral -->
-        <div class="card">
-            <div class="img">
-                <a href = "pagina_perfil.php">
-                <img class="foto" src= <?php echo $dados_usuario[8] ?> alt="foto">
-                </a>
-            </div>
-            <div class="nome"> <?php echo "<h2> $dados_usuario[3] ". $dados_usuario[4] ." </h2>" ?> </div>
-            <div class="lll">
-                <a href="">Amigos</a>
-                <a href="">Equipes</a>
-                <a href="">Campeonatos</a>
-                <a href="">Historico</a></div>
-            </div>
+        <?php
+        include("barraLateral.php");
+        ?>
 
         <!-- Formulário de posts -->
-        <div>
+        <div id="form_post">
             <form method="post">
             <textarea name="post" id="post" placeholder="..."></textarea>
             <input id="btnPost" type="submit" value="Postar">
             </form>
         </div>
-
+    
         <!-- Área de posts -->
         <div id="area_posts">
             <div>
@@ -126,6 +100,5 @@
             </div>
         </div>
 
-    </div>
 </body>
 </html>

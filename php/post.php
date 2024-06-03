@@ -1,12 +1,9 @@
 <im>
 <?php
 
-$imagem = "../img/avatarpadrao.PNG";
-if($rowUsuario['genero'] == "Masculino"){$imagem = "../img/user_male.JPG";
-}elseif($rowUsuario['genero'] == "Feminino"){$imagem = "../img/user_female.JPG";
-}else{$imagem = "../img/avatarpadrao.PNG";
-}?>
-<img src="<? echo $imagem ?> " referrerpolicy="no-referrer"> </img>
+$imagem = $rowUsuario['imagem'];
+?>
+    <img id="amigo_img" src="../img/avatarpadrao.png">
 </div>
 <div>
 <?php

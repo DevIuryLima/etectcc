@@ -1,9 +1,20 @@
+<?php
+    session_start();
+    require("Classes/Login.class.php");
+    require("Classes/Usuario.class.php");
+    require("Classes/Post.class.php");
+
+    //isset($_SESSION['champions_id']);
+    $login = new Login();
+    $dados_usuario = $login->check_login($_SESSION['champions_id']);
+?>
+
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Página de Perfil</title>
+    <title>Linha do Tempo</title>
 </head>
 <body>
 
@@ -17,10 +28,10 @@
         </form> 
 
         <nav class="nav">
-            <a href="inicial.php">Inicio</a>
-            <a href="#">Amigos</a>
-            <a href="#">Equipes</a>
-            <a href="#">Campeonatos</a>
+            <a href="index.php">Inicio</a>
+            <a href="amigos.php">Amigos</a>
+            <a href="equipes.php">Equipes</a>
+            <a href="campeonatos.php">Campeonatos</a>
         </nav>
 
         <nav class="nav2">
@@ -31,19 +42,9 @@
     </header>
 
         <!-- Barra Lateral -->
-        <div class="card">
-            <div class="img">
-                <a href = "pagina_perfil.php">
-                <img class="foto" src= <?php echo "img/".$imagem ?> alt="foto">
-                </a>
-            </div>
-            <div class="nome"> <?php echo "<h2> $nome </h2>" ?> </div>
-            <div class="lll">
-                <a href="">Amigos</a>
-                <a href="">Equipes</a>
-                <a href="">Campeonatos</a>
-                <a href="">Historico</a></div>
-            </div>
+        <?php
+        include("barraLateral.php");
+        ?>
 
         <!-- Área de posts e campeonatos -->
         <div>

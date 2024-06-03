@@ -35,14 +35,24 @@ class Login{
     }
 
     public function check_login($id){
-        $sql = $this->pdo-> prepare("SELECT usuarioId FROM usuarios WHERE usuarioId = :ui limit 1 ");
+        //Checar Login
+        if(is_numeric($id)){
+
+        $sql = $this->pdo-> prepare("SELECT * FROM usuarios WHERE usuarioId = :ui limit 1 ");
         $sql->bindValue(":ui", $id);
         $sql->execute();
-        $resultado = $sql->fetch();
+        $resultado = $sql->fetchAll();
         if($resultado){
-            return true;
+            $dadosUsuario = $resultado[0];
+            return $dadosUsuario;
+            }else{
+            header("Location:login.php");
+            die();
+            }
         }else{
             return false;
         }
     }
+    
+    
 }

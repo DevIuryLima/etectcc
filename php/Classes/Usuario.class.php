@@ -38,4 +38,16 @@
             }
             
         }
+
+        public function lerAmigos($id){
+            $sql = $this->pdo->prepare("SELECT * FROM usuarios WHERE usuarioId != '$id'");
+            $sql->execute();
+            $result = $sql->fetchAll();
+            if($result){
+                return $result;
+            }else{
+                return false;
+            }
+            
+        }
     }    
