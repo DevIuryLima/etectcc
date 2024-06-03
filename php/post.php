@@ -1,9 +1,9 @@
 <im>
 <?php
 
-$imagem = $rowUsuario['imagem'];
+$img = $rowUsuario['imagem'];
 ?>
-    <img id="amigo_img" src="../img/avatarpadrao.png">
+    <img id="amigo_img" src="<?php echo $img ?>">
 </div>
 <div>
 <?php

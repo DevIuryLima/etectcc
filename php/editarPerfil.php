@@ -4,6 +4,7 @@
     require("Classes/Usuario.class.php");
     require("Classes/Post.class.php");
     require("Classes/Conexao.class.php");
+    require("Classes/Imagem.class.php");
     //Verifica Login
     $login = new Login();
     $dados_usuario = $login->check_login($_SESSION['champions_id']);
@@ -11,34 +12,46 @@
     //Checa se algo já foi enviado
     if($_SERVER['REQUEST_METHOD'] == "POST"){
         if(isset($_FILES['file']['name']) && $_FILES['file']['name'] !=""){
-        $filename = "uploads/". $_FILES['file']['name'];
-        move_uploaded_file($_FILES['file']['tmp_name'], $filename );
+            //Tudo está correto            
+            $diretorio = "uploads/". $dados_usuario['usuarioId'] . "/";
+            
+            //Criar diretório de fotos
+            if(!file_exists($diretorio)){
+                mkdir($diretorio, 0777, true);
+            
+            }
+            $imagem = new Imagem();
+            
+            $filename = $diretorio . $imagem->gerarArquivo(20);
+
+            move_uploaded_file($_FILES['file']['tmp_name'], $filename );
+
             if(file_exists($filename)){
 
-                if($_FILES['file']['type'] == "image/jpeg" || 
-                $_FILES['file']['type'] == "image/jpg" ||
-                $_FILES['file']['type'] == "image/png" ||
-                $_FILES['file']['type'] == "image/gif") {
-                    $tamanhoPermitido = (1024 * 1024) * 3;
-                    if($_FILES['file']['size'] <= $tamanhoPermitido){
-                        //Tudo está correto
-                        $nome= $_POST['nome'];
-                        $sobrenome= $_POST['sobrenome'];
-                        $interesse= $_POST['interesse'];
-                        $biografia= addslashes($_POST['biografia']);
-                        $usuarioId = $dados_usuario['usuarioId'];
-                        $query = "UPDATE usuarios SET imagem = '$filename', nome= '$nome', sobrenome='$sobrenome', interesse='$interesse', biografia='$biografia' WHERE usuarioId = '$usuarioId' limit 1";
-                        $conexao = new Conexao();
-                        $conexao->salvarDb($query);
+            if($_FILES['file']['type'] == "image/jpeg" || 
+            $_FILES['file']['type'] == "image/jpg" ||
+            $_FILES['file']['type'] == "image/png" ||
+            $_FILES['file']['type'] == "image/gif") {
+                $tamanhoPermitido = (1024 * 1024) * 3;
+                if($_FILES['file']['size'] <= $tamanhoPermitido){
+
+                    $nome= $_POST['nome'];
+                    $sobrenome= $_POST['sobrenome'];
+                    $interesse= $_POST['interesse'];
+                    $biografia= addslashes($_POST['biografia']);
+                    $usuarioId = $dados_usuario['usuarioId'];
+                    $query = "UPDATE usuarios SET imagem = '$filename', nome= '$nome', sobrenome='$sobrenome', interesse='$interesse', biografia='$biografia' WHERE usuarioId = '$usuarioId' limit 1";
+                    $conexao = new Conexao();
+                    $conexao->salvarDb($query);
                         
-                        header("Location: index.php");
-                    }else{
-                        echo "<div>";
-                        echo "<script>alert('Imagem muito grande, máximo de 3MB')</script>";
-                        echo "</div>";
-                    }
+                    header("Location: index.php");
+                }else{
+                    echo "<div>";
+                    echo "<script>alert('Imagem muito grande, máximo de 3MB')</script>";
+                    echo "</div>";
                 }
             }
+        }
         }else{
             echo "<div>";
             echo "<script>alert('Formato de imagem inválido')</script>";
