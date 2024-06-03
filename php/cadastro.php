@@ -71,9 +71,9 @@ if($_SERVER['REQUEST_METHOD'] == 'POST'){
                             <label>Gênero:</label>
                             <select name="genero" id="genero">
                                 <option value="0">Escolha um gênero</option>
-                                <option value="1">Masculino</option>
-                                <option value="2">Feminino</option>
-                                <option value="3">Prefiro não escolher</option>
+                                <option value="Masculino">Masculino</option>
+                                <option value="Feminino">Feminino</option>
+                                <option value="Não escolheu">Prefiro não escolher</option>
                             </select>
                         </div>                                                                                
                         <div class="input">

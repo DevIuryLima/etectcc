@@ -1,8 +1,35 @@
 <?php
     session_start();
-    print_r($_SESSION);
+    include("Classes/Login.class.php");
+    include("Classes/Usuario.class.php");
 
+    //Checar Login
+    if(isset($_SESSION['champions_id']) && is_numeric($_SESSION['champions_id'])){
+        $id = $_SESSION['champions_id'];
+        $login = new Login();
+        $resultado = $login->check_login($id);
 
+        if($resultado){
+            //Ler dados do usuário
+            $usuario = new Usuario();
+            $dados_usuario = $usuario->lerDados($id);
+
+            if(!$dados_usuario){
+                header("Location:login.php");
+                die(); 
+            }
+        }else{
+            $nome = $dados_usuario[3];
+            $sobrenome = $dados_usuario[4];
+            $genero = $dados_usuario[5];
+            $imagem = $dados_usuario[8];
+            $biografia = $dados_usuario[9];
+        }
+    }else{
+        header("Location:login.php");
+        die();
+    }
+    
 ?>
 
 <!DOCTYPE html>
@@ -32,7 +59,7 @@
 
         <nav class="nav2">
             <button>Mensagens</button>
-            <a href="php/sair.php"><button> Sair  </button></a>
+            <a href="deslogar.php"><button> Sair  </button></a>
         </nav>
 
     </header>
@@ -41,10 +68,10 @@
         <div class="card">
             <div class="img">
                 <a href = "pagina_perfil.php">
-                <img class="foto" src= <?php echo "img/".$imagem ?> alt="foto">
+                <img class="foto" src= <?php echo "img/".$dados_usuario[8] ?> alt="foto">
                 </a>
             </div>
-            <div class="nome"> <?php echo "<h2> $nome </h2>" ?> </div>
+            <div class="nome"> <?php echo "<h2> $dados_usuario[3] ". $dados_usuario[4] ." </h2>" ?> </div>
             <div class="lll">
                 <a href="">Amigos</a>
                 <a href="">Equipes</a>

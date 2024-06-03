@@ -1,11 +1,6 @@
 <?php
-require 'config.php';
-
+    include("Cadastro.class.php");
     class Usuario{
-        private $id;
-        private $nome;
-        private $email;
-        private $senha;
         private $pdo;
 
         public function __construct(){
@@ -21,76 +16,15 @@ require 'config.php';
             }
         }
 
-
-        public function inserirUsuario ($nome, $email, $senha){
-            $sql = "INSERT INTO usuarios SET nome= :n, email= :e, senha= :s";
-            
-            $sql = $this->pdo-> prepare ($sql);
-
-            $sql->bindValue(":n", $nome);
-            $sql->bindValue(":e", $email);
-            $sql->bindValue(":s", $senha);
-
-            $ok = $sql -> execute ();
-
-            return $ok;
-        }
-
-        public function checkUsuario($email){
-            $sql = "SELECT *FROM usuarios WHERE email = :e";
-            $sql = $this->pdo->prepare($sql);
-            $sql->bindValue(":e", $email);
-
+        public function lerDados($id){
+            $sql = $this->pdo->prepare("SELECT * FROM usuarios WHERE usuarioId = '$id' limit 1");
             $sql->execute();
-            if($sql->rowCount() >0){
-                return $sql->fetch();
+            $result = $sql->fetchAll();
+            if($result){
+                $row = $result[0];
+                return $row;
             }else{
-                return array();
+                return false;
             }
         }
-
-        public function usuExiste($email, $sql){
-            $stmt = $sql->prepare("SELECT * FROM usuarios WHERE email = :e;");
-            $stmt->bindValue(":e", $email);
-            $result = $stmt->fetch(PDO::FETCH_ASSOC);
-            if($result)
-            {
-                // Usuário existe.
-                return true;
-            }
-            // Usuário não existe.
-            return false;
-        }
-
-        public function CheckPassword($senha)
-        {
-            $sql = "SELECT *FROM usuarios WHERE senha = :s";
-            $sql = $this->pdo->prepare($sql);
-            $sql->bindValue(":s", $senha);
-           $sql->execute();
-            if($sql->rowCount() > 0)
-            {
-                return $sql->fetch();
-            }else{
-                // Sem resultado.
-                return array();
-            }
-        }
-
-        public function usuExiste2 ($nome, $sql){
-            $stmt = $sql->prepare("SELECT * FROM usuarios WHERE nome = :n;");
-            $stmt->bindValue(":n", $nome);
-            $result = $stmt->fetch(PDO::FETCH_ASSOC);
-            if($result)
-            {
-                // Usuário existe.
-                return true;
-            }
-            // Usuário não existe.
-            return false;
-        }
-
-    }
-    
-
-?>
+    }    

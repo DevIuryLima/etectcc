@@ -21,18 +21,28 @@ class Login{
         $sql = $this->pdo->prepare("SELECT * FROM usuarios WHERE email = :e");
         $sql->bindValue(":e", $email);
         $sql->execute();
-        $result = $sql->fetch();
-        if($result){
-            $row = $result[0];
-            if($senha == $row['senha']){
-                //Criar Sessão               
-                $_SESSION['Champions_id'] = $row['id'];
+        $resultado = $sql->fetch();
+        if($resultado){
+            if($resultado['senha'] == $senha){
+                //Criar Dados da Sessão
+                $_SESSION['champions_id'] = $resultado['usuarioId'];
             }else{
-                $this->erro .= "Senha incorreta";
+                return $this->erro .="Senha incorreta";
             }
         }else{
             return $this->erro .= "Usuário incorreto";
         }
     }
+
+    public function check_login($id){
+        $sql = $this->pdo-> prepare("SELECT usuarioId FROM usuarios WHERE usuarioId = :ui limit 1 ");
+        $sql->bindValue(":ui", $id);
+        $sql->execute();
+        $resultado = $sql->fetch();
+        if($resultado){
+            return true;
+        }else{
+            return false;
+        }
+    }
 }
-?>

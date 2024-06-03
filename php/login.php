@@ -10,11 +10,10 @@ if($_SERVER['REQUEST_METHOD'] == 'POST'){
     
     if($resultado != ""){
         echo "<div>";
-        echo "Os seguintes erros ocorreram<br>";
-        echo $resultado;
+        echo "<script>alert('$resultado')</script>";
         echo "</div>";
     }else{
-        header( "Location: index.php");
+        header( "Location: perfil.php");
     }
     $email = $_POST['email'];
     $senha = $_POST['senha'];
