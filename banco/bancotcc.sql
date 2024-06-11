@@ -19,7 +19,8 @@ SET time_zone = "+00:00";
 
 --
 -- Banco de dados: `bancotcc`
---
+CREATE DATABASE IF NOT EXISTS `bancotcc`;
+USE `bancotcc`;
 
 -- --------------------------------------------------------
 
