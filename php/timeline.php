@@ -54,7 +54,7 @@
 
         <nav class="nav2">
             <button>Mensagens</button>
-            <a href="php/sair.php"><button> Sair  </button></a>
+            <a href="deslogar.php"><button> Sair  </button></a>
         </nav>
 
     </header>

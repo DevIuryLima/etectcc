@@ -1,7 +1,24 @@
+<?php
+    $amigoImg ="";
+    if(file_exists($rowAmigo['imagem'])){
+        $amigoImg = $rowAmigo['imagem'];
+    }else{
+        if($rowAmigo['genero'] == "Masculino"){
+            $amigoImg = "../img/user_male.jpg";
+        }elseif($rowAmigo['genero'] == "Feminino"){
+            $amigoImg = "../img/user_female.jpg";
+        }else {
+            $amigoImg = "../img/avatarpadrao.png";
+        }
+    }
+?>
 <div id="amigos">
-    <img id="amigo_img" src="../img/avatarpadrao.png">
+    <?php
+    ?>
+    <img id="amigo_img" src="<?php echo $amigoImg ?>">
     <br>
     <?php
     echo $rowAmigo['nome']. " " . $rowAmigo['sobrenome'] . "<br>";
     ?>
 </div>
+<?php
