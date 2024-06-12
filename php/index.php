@@ -4,9 +4,29 @@
     require("Classes/Usuario.class.php");
     require("Classes/Post.class.php");
 
-    //isset($_SESSION['champions_id']);
-    $login = new Login();
-    $dados_usuario = $login->check_login($_SESSION['champions_id']);
+    //Checar Login
+    if(isset($_SESSION['champions_id']) && is_numeric($_SESSION['champions_id'])){
+        $id = $_SESSION['champions_id'];
+        $login = new Login();
+        $resultado = $login->check_login($id);
+
+        if($resultado){
+            //Ler dados do usuário
+            $usuario = new Usuario();
+            $dados_usuario = $usuario->lerDados($id);
+
+            if(!$dados_usuario){
+                header("Location:login.php");
+                die(); 
+            }
+        }else{
+            header("Location:login.php");
+            die();
+        }
+    }else{
+    header("Location:login.php");
+    die();
+    }
     //Add post no banco de dados
     if($_SERVER['REQUEST_METHOD'] == "POST"){
         $post = new Post();

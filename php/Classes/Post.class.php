@@ -5,16 +5,37 @@ class Post{
 
     private $pdo;
 
-    public function criarPost($usuarioId, $dados){
-        if(!empty($dados['post'])){
+    public function criarPost($usuarioId, $dados, $arquivos){
+        if(!empty($dados['post']) || !empty($arquivos['file']['name'])){
+        
+            $temImg = 0;
+            $postImg = "";
+            if(!empty($arquivos['file']['name'])){
+                $diretorio = "uploads/". $usuarioId . "/";
+            
+                //Criar diretório de fotos
+                if(!file_exists($diretorio)){
+                    mkdir($diretorio, 0777, true);
+                
+                }
+                $imagemClasse = new Imagem();
+                
+                $postImg = $diretorio . $imagemClasse->gerarArquivo(20) . ".jpg";
+
+                move_uploaded_file($_FILES['file']['tmp_name'], $postImg );
+
+                $temImg = 1;
+            }
+
             $post = addslashes($dados['post']);
             $postId = $this->criarPostId();
-            $sql = $this->pdo->prepare("INSERT INTO posts SET postId = :pi, usuarioId = :ui, post = :p");
+            $sql = $this->pdo->prepare("INSERT INTO posts SET postId = :pi, usuarioId = :ui, post = :p, temImg = :ti, Img = :img");
             $sql->bindValue(":pi", $postId);
             $sql->bindValue(":ui", $usuarioId);
             $sql->bindValue(":p", $post);
-            $sql->execute();
-            
+            $sql->bindValue(":ti", $temImg);
+            $sql->bindValue(":img", $postImg);
+            $sql->execute();    
         }else{
             return $this->erro .= "O post não pode estar vazio";
         }
