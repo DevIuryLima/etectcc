@@ -1,5 +1,4 @@
 <?php
-    session_start();
     require("Classes/Classes.php");
     
     //Checar Login

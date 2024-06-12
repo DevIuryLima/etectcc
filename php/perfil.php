@@ -1,5 +1,4 @@
 <?php
-    session_start();
     require("Classes/Classes.php");
 
     //Checar Login
@@ -53,7 +52,6 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script defer src="js/inicial.js"></script>
     <title>Página de Perfil</title>
 </head>
 <body>

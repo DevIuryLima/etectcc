@@ -1,4 +1,5 @@
 <?php
+session_start();
 require("Cadastro.class.php");
 require("Conexao.class.php");
 require("Equipe.class.php");
