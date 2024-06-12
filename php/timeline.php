@@ -1,8 +1,6 @@
 <?php
     session_start();
-    require("Classes/Login.class.php");
-    require("Classes/Usuario.class.php");
-    require("Classes/Post.class.php");
+    require("Classes/Classes.php");
     
     //Checar Login
     if(isset($_SESSION['champions_id']) && is_numeric($_SESSION['champions_id'])){

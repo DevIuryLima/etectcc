@@ -1,5 +1,4 @@
 <?php
-
 class Post{
     private $erro = "";
 

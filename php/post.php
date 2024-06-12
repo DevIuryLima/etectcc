@@ -14,6 +14,13 @@ echo $rowUsuario['nome']. " " . $rowUsuario['sobrenome'] . "<br>";
 <?php
 echo $row['post'] . "<br>";
 ?>
+<br>
+<?php
+    if (file_exists($row['Img'])){
+        $postImg = $row['Img'];
+        echo "<img src= '$postImg'>";
+    }
+?>
 </div>
 <div>
 <?php

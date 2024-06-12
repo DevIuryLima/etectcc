@@ -1,23 +1,24 @@
 <?php
-session_start();
-include("Classes/Login.class.php");
+    session_start();
+    require("Classes/Classes.php");
+
     $email = "";
     $senha = "";
 
-if($_SERVER['REQUEST_METHOD'] == 'POST'){
-    $login = new Login() ;
-    $resultado = $login -> validar($_POST);
-    
-    if($resultado != ""){
-        echo "<div>";
-        echo "<script>alert('$resultado')</script>";
-        echo "</div>";
-    }else{
-        header( "Location: perfil.php");
+    if($_SERVER['REQUEST_METHOD'] == 'POST'){
+        $login = new Login() ;
+        $resultado = $login -> validar($_POST);
+        
+        if($resultado != ""){
+            echo "<div>";
+            echo "<script>alert('$resultado')</script>";
+            echo "</div>";
+        }else{
+            header( "Location: perfil.php");
+        }
+        $email = $_POST['email'];
+        $senha = $_POST['senha'];
     }
-    $email = $_POST['email'];
-    $senha = $_POST['senha'];
-}
 
 ?>
 

@@ -1,25 +1,26 @@
 <?php
-include("Classes/Cadastro.class.php");
+    require("Classes/Classes.php");
+    
     $nome = "";
     $sobrenome = "";
     $email = "";
 
-if($_SERVER['REQUEST_METHOD'] == 'POST'){
-    $cadastro = new Cadastro() ;
-    $resultado = $cadastro -> validar($_POST);
-    
-    if($resultado != ""){
-        echo "<div>";
-        echo "Os seguintes erros ocorreram<br>";
-        echo $resultado;
-        echo "</div>";
-    }else{
-        header( "Location: login.php");
+    if($_SERVER['REQUEST_METHOD'] == 'POST'){
+        $cadastro = new Cadastro() ;
+        $resultado = $cadastro -> validar($_POST);
+        
+        if($resultado != ""){
+            echo "<div>";
+            echo "Os seguintes erros ocorreram<br>";
+            echo $resultado;
+            echo "</div>";
+        }else{
+            header( "Location: login.php");
+        }
+        $nome = $_POST['nome'];
+        $sobrenome = $_POST['sobrenome'];
+        $email = $_POST['email'];
     }
-    $nome = $_POST['nome'];
-    $sobrenome = $_POST['sobrenome'];
-    $email = $_POST['email'];
-}
 
 ?>
 
