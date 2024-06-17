@@ -241,4 +241,11 @@ body {
     box-sizing: border-box;
 }
 
-
+.area_posts{
+    min-height: 60%;
+    flex: 2.5;
+}
+.post{
+    max-width: 500px;
+    max-height: 500px;
+}

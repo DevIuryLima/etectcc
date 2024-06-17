@@ -34,7 +34,7 @@
             //Criar diretório de fotos
             if(!file_exists($diretorio)){
                 mkdir($diretorio, 0777, true);
-            
+                file_put_contents($diretorio. "index.php", "");
             }
             $imagem = new Imagem();
             
@@ -82,8 +82,8 @@
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
-    <link rel="stylesheet" href="../css/lateral.css">
     <link rel="stylesheet" href="../css/editar.css">
+    <link rel="stylesheet" href="../css/lateral.css">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Editar Perfil</title>
 </head>
@@ -116,7 +116,7 @@
         <?php
         include("barraLateral.php");
         ?>
-        <!-- Formulário de posts -->
+        <!-- Formulário de edit -->
         <div id="edit">
             <form method="post" enctype="multipart/form-data">
                 <div class="foto"> <input type= "file" name="file" id="foto">
@@ -125,24 +125,24 @@
                 </div>
 
             <div class="input">
-                <input type="name" name="nome" id="nome" required>
-                <label>Nome</label>   
+                <input type="name" name="nome" id="nome" value="<?php echo $dados_usuario['nome'] ?>" required>
+                <label for="nome">Nome</label>   
             </div>
 
             <div class="input">
-                <input type="name" name="sobrenome" id="nome" required>
-                <label>Sobrenome</label>   
+                <input type="name" name="sobrenome" id="sobrenome " value="<?php echo $dados_usuario['sobrenome'] ?>" required>
+                <label for="sobrenome">Sobrenome</label>   
             </div>
 
             <div class="input">
-                <input type="text" name="interesse" required>
-                <label>Jogos/Esportes</label>   
+                <input type="text" name="interesse" id="interesse" value="<?php echo $dados_usuario['interesse'] ?>" required>
+                <label for="interesse">Jogos/Esportes</label>   
             </div>
 
             <div class="input">
             <div class="input">
-                <input type="text" name="biografia" required>
-                <label>Sobre Mim</label>   
+                <input type="text" name="biografia" id="bio" value="<?php echo $dados_usuario['biografia'] ?>" required>
+                <label for="bio">Sobre Mim</label>   
             </div>
             </div>
 

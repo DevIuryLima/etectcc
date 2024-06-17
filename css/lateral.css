@@ -32,11 +32,3 @@
     background-image: linear-gradient(purple, blue);
     text-decoration: underline;
 }
-
-.img {
-    width: 150px;
-    height: 150px;
-    border-radius: 50px;
-    margin-top: 20px;
-    display: none;   
-}

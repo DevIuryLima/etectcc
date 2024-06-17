@@ -15,4 +15,5 @@ class Imagem{
         }
         return $texto;
     }
+    
 }

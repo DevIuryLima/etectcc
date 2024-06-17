@@ -12,34 +12,41 @@
         }
     }
 ?>
+<a href="perfil.php?id=<?php echo $rowUsuario['usuarioId'];?>" style="text-decoration: none; color: white;">
+    <div class="imgAutorPost">
+        <img id="amigo_img" src="<?php echo $img ?>" style="width: 150px; height: 150px; border-radius: 50px; margin-top: 20px;">
+    </div>
 
-<div>
-    <a href="perfil.php?id=<?php echo $rowUsuario['usuarioId'];?>"><img id="amigo_img" src="<?php echo $img ?>"></a>
-</div>
-
-<div>
+    <div>
+        <?php
+            echo htmlspecialchars($rowUsuario['nome']). " " . htmlspecialchars($rowUsuario['sobrenome']) . "<br>";
+        ?>
+    </div>
+</a>
+<div class="post">
     <?php
-        echo $rowUsuario['nome']. " " . $rowUsuario['sobrenome'] . "<br>";
-    ?>
-</div>
-
-<div>
-    <?php
-        echo $row['post'] . "<br>";
+        echo "<br>". htmlspecialchars($row['post']) . "<br>";
     ?>
 <br>
     <?php
         if (file_exists($row['Img'])){
             $postImg = $row['Img'];
-            echo "<img src= '$postImg'>";
+            echo "<img src= '$postImg' style='max-width:80%;max-height:80%'>";
         }
+
     ?>
+
 </div>
 
 <div>
     <?php
-        echo $row['curtidas'];
-        echo $row['comentarios'];
-        echo $row['data'];
+    //    echo $row['curtidas'];0
+    //    echo $row['comentarios'];
+
     ?>
+    <a href="">Curtir</a> 
+    <a href="">Comentar</a> 
+    <a href="editPost.php">Editar</a> <a href="deletarPost.php?id=<?php echo $row['postId'];?>">Deletar</a>
+    <?php echo $row['data']; ?>
+
 </div>

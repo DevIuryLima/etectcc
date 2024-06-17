@@ -10,10 +10,7 @@
         $resultado = $cadastro -> validar($_POST);
         
         if($resultado != ""){
-            echo "<div>";
-            echo "Os seguintes erros ocorreram<br>";
-            echo $resultado;
-            echo "</div>";
+            echo "<Os seguintes erros ocorreram: ". $resultado;
         }else{
             header( "Location: login.php");
         }
@@ -35,20 +32,8 @@
 </head>
 <body>
 
-    <header class="cab">
-        <a href="#" class="logo">Champions</a>
-
-        <nav class="nav">
-  
-           
-            <button class="btnLogin-popup">Entrar</button>
-        </nav>
-    </header>
-
     <section class="secao">
         <div class="painel">
-            <span class="fechar"><i class='bx bxs-message-square-x'></i></span>
-
             <div class="caixaLogin">
 
                 <!--Formulario de inscrição-->
@@ -110,6 +95,5 @@
             </div>
         </div>
     </section>
-    <script src="../js/script.js"></script>
 </body>
 </html>

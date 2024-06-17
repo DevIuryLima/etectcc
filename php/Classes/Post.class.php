@@ -12,10 +12,10 @@ class Post{
             if(!empty($arquivos['file']['name'])){
                 $diretorio = "uploads/". $usuarioId . "/";
             
-                //Criar diretório de fotos
+                //Criar diretório de imagem de posts
                 if(!file_exists($diretorio)){
                     mkdir($diretorio, 0777, true);
-                
+                    file_put_contents($diretorio. "index.php", "");
                 }
                 $imagemClasse = new Imagem();
                 
@@ -46,6 +46,23 @@ class Post{
         $result = $sql->fetchAll();
         if($result){
             return $result;
+        }else{
+            return false;
+        }
+
+    }
+
+    public function lerPostEspecifico($postId){
+
+        if(!is_numeric($postId)){
+            return false;
+        }
+        
+        $sql = $this->pdo->prepare("SELECT * FROM posts WHERE postId = '$postId' ORDER BY id limit 1");
+        $sql->execute();
+        $result = $sql->fetchAll();
+        if($result){
+            return $result[0];
         }else{
             return false;
         }

@@ -1,24 +1,16 @@
-<div class="card">
-    <div class="img">
-        <?php
-        $imagem ="";
-        if($dados_usuario['genero'] == "Masculino"){
-            $imagem = "../img/user_male.jpg";
-        }elseif($dados_usuario['genero'] == "Feminino"){
-            $imagem = "../img/user_female.jpg";
-        }else {
-            $imagem = "../img/avatarpadrao.png";
-        }
-        if(file_exists($dados_usuario['imagem'])){
-            $imagem = $dados_usuario['imagem'];
-        }
-        ?>
-
-    <a href = "editarPerfil.php">
-        <img class="foto" src= <?php echo $imagem ?> alt="foto"></img>
-    </a>
-    </div>
-
+<?php
+    $imagem ="";
+    if($dados_usuario['genero'] == "Masculino"){
+        $imagem = "../img/user_male.jpg";
+    }elseif($dados_usuario['genero'] == "Feminino"){
+        $imagem = "../img/user_female.jpg";
+    }else {
+        $imagem = "../img/avatarpadrao.png";
+    }
+    if(file_exists($dados_usuario['imagem'])){
+        $imagem = $dados_usuario['imagem'];
+    }
+?>
     <div class="nome"> <?php echo "<h2> $dados_usuario[3] ". $dados_usuario[4] ." </h2>" ?> </div>
 
     <nav class = "menu-lateral">
@@ -28,7 +20,7 @@
 
         <ul>
             <div class="img">
-                <a href="editarPerfil.php"> <img class = "foto" src = <?php echo $imagem ?> alt = "foto"> </a>
+                <a href="editarPerfil.php"> <img class = "foto" src = <?php echo $imagem ?> alt = "foto" style="color:width: 150px; height: 150px; border-radius: 50px; margin-top: 20px;"> </a>
             </div>
 
             <div class="nome">
