@@ -82,6 +82,8 @@
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
+    <link rel="stylesheet" href="../css/lateral.css">
+    <link rel="stylesheet" href="../css/editar.css">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Editar Perfil</title>
 </head>
@@ -115,8 +117,12 @@
         include("barraLateral.php");
         ?>
         <!-- Formulário de posts -->
-        <div id="form_post">
+        <div id="edit">
             <form method="post" enctype="multipart/form-data">
+                <div class="foto"> <input type= "file" name="file" id="foto">
+                <label for="foto">Editar foto de Perfil</label>
+               
+                </div>
 
             <div class="input">
                 <input type="name" name="nome" id="nome" required>
@@ -134,14 +140,10 @@
             </div>
 
             <div class="input">
+            <div class="input">
                 <input type="text" name="biografia" required>
                 <label>Sobre Mim</label>   
             </div>
-
-            <div class="input">
-                <label for="avatar">Editar Foto De Perfil</label>
-                <input type= "file" name="file" id="foto">
-                
             </div>
 
             <button type="submit" class="btnatt">Atualizar Informações</button>

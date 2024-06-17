@@ -42,7 +42,7 @@
 
     //Ler posts do banco
     $post = new Post();
-    $id = $_SESSION['champions_id'];
+    $id = $dados_usuario['usuarioId'];
     $posts = $post->lerPost($id);
 
 ?>

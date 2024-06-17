@@ -13,7 +13,7 @@
     }
 ?>
 <div id="amigos">
-    <a href="profile.php?id=<?php echo $rowAmigo['usuarioId'];?>"><img id="amigo_img" src="<?php echo $amigoImg ?>">
+    <a href="perfil.php?id=<?php echo $rowAmigo['usuarioId'];?>"><img id="amigo_img" src="<?php echo $amigoImg ?>">
     <br>
     <?php
     echo $rowAmigo['nome']. " " . $rowAmigo['sobrenome'] . "<br>";

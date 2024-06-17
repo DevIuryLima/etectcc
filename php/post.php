@@ -14,7 +14,7 @@
 ?>
 
 <div>
-    <img id="amigo_img" src="<?php echo $img ?>">
+    <a href="perfil.php?id=<?php echo $rowUsuario['usuarioId'];?>"><img id="amigo_img" src="<?php echo $img ?>"></a>
 </div>
 
 <div>

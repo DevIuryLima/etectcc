@@ -26,7 +26,7 @@
     }
     //Ler amigos do banco
     $usuario = new Usuario();
-    $id = $_SESSION['champions_id'];
+    $id = $dados_usuario['usuarioId'];
     $amigos = $usuario->lerAmigos($id);
 
 ?>

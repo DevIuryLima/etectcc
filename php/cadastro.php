@@ -28,6 +28,8 @@
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="../css/cadastro.css">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CHAMPIONS | Cadastro</title>
 </head>
@@ -67,7 +69,7 @@
                             <input value="<?php echo $sobrenome ?>" type="text" name="sobrenome" required>
                             <label>Sobrenome</label>   
                         </div>
-                        <div class="input">
+                        <div class="chkbox">
                             <label>Gênero:</label>
                             <select name="genero" id="genero">
                                 <option value="0">Escolha um gênero</option>
@@ -95,7 +97,6 @@
 
                         <div class="lembrarEsqueci">
                             <label><input type="checkbox" name='termoDeUso'>Ao se inscrever, você concorda com os Termos de Serviço e a Política de Privacidade, incluindo o Uso de Cookies.</label>
-                            <a href="#">Esqueceu sua senha?</a>
                         </div>
 
                         <button type="submit" class="btn">Criar Conta</button>
@@ -107,12 +108,6 @@
                     </form>
                 </div>
             </div>
-
-            <div class="faceGoogle">
-                <a href="#"><i class='bx bxl-google'></i></i><span>Login com Google</span></a>
-                <a href="#"><i class='bx bxl-facebook-circle' ></i><span>Login com Facebook</span></a>
-            </div>
-
         </div>
     </section>
     <script src="../js/script.js"></script>

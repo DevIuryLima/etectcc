@@ -1,89 +1,88 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
 
-
-
-* { /*aplicar fonte importada: Poppins*/
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Poppins' , sans-serif;
+body {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
 }
 
-
-.secao { /*toda a seção/pagina*/
-    min-height: 100vh;
-    background: url('../img/face.gif');
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
-    
+.container {
+  min-height: 100vh;
+  background: url('../img/login.gif');
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
 }
 
-.form {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 450px;
-    height: 100%;
-    background: transparent;
-    backdrop-filter: blur(15px);
-    box-shadow: -1px 0 10px rgba(0, 0, 0, .2);
-    border-left: 2px solid rgba(255, 255, 255, .1);
-    border-radius: 10px;
-    margin-top: 10;
-    z-index: 1;
-    display: flex;
-    justify-content: center;
-    flex-direction: column;
-    padding: 0 40px;
+.input {
+  position: relative;
+  width: 100%;
+  height: 50px;
+  margin: 30px 0;
+  border-bottom: 2px solid white;
 }
 
-.input { /*area do input*/
-    position: relative;
-    width: 100%;
-    height: 50px;
-    margin: 30px 0;
-    border-bottom: 2px solid white;
-
+.input input {
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: 16px;
+  color: white;
+  font-weight: 500;
+  padding-right: 25px;
 }
 
-.input input { /*dentro do input*/
-    width: 100%;
-    height: 100%;
-    background: transparent;
-    border: none;
-    outline: none;
-    font-size: 16px;
-    color: white;
-    font-weight: 500;
-    padding-right: 25px;
-}
-.inputConfirma input{
-    border-width: 2px;
-    border-style: solid;
+.inputConfirma input {
+  border-width: 2px;
+  border-style: solid;
 }
 
-.input label { /*"E-mail e Senha"*/
-    position: absolute;
-    top: 50%;
-    left: 0;
-    transform: translateY(-50%);
-    font-size: 16px;
-    color: white;
-    font-weight: 500;
-    pointer-events: none;
-    transition: .5s;
+.input label {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  font-size: 16px;
+  color: white;
+  font-weight: 500;
+  pointer-events: none;
+  transition: .5s;
 }
 
 .input input:focus~label,
-.input input:valid~label { /*ao selecionar um input*/
-    top: -5px;   
+.input input:valid~label {
+  top: -5px;
 }
 
 .btnatt {
+  width: 100%;
+  height: 45px;
+  background-color: #fff;
+  border: none;
+  outline: none;
+  border-radius: 40px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, .2);
+  cursor: pointer;
+  font-size: 16px;
+  color: #222;
+  font-weight: 600;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+
+.foto input[type=file] {
+    display: none;
+}
+
+.foto label {
     width: 100%;
     height: 45px;
-    background: white;
+    background-color: #fff;
     border: none;
     outline: none;
     border-radius: 40px;
@@ -92,4 +91,26 @@
     font-size: 16px;
     color: #222;
     font-weight: 600;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#edit {
+  position: fixed;
+  top: 10%;
+  left: 40%;
+  width: 450px;
+  height: 70%;
+  background: transparent;
+  backdrop-filter: blur(15px);
+  box-shadow: -1px 0 10px rgba(0, 0, 0, .2);
+  border-left: 2px solid rgba(255, 255, 255, .1);
+  border-radius: 10px;
+  margin-top: 10;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  padding: 0 40px;
 }

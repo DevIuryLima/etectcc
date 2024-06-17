@@ -13,7 +13,7 @@
             echo "<script>alert('$resultado')</script>";
             echo "</div>";
         }else{
-            header( "Location: perfil.php");
+            header( "Location: index.php");
         }
         $email = $_POST['email'];
         $senha = $_POST['senha'];
@@ -25,6 +25,8 @@
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="../css/login.css">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CHAMPIONS | Login</title>
 </head>
