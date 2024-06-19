@@ -29,7 +29,7 @@
     if(isset($_GET['id']) && is_numeric( $_GET['id'] )){
         $perfil = new Perfil();
         $dadosPerfil = $perfil->lerPerfil($_GET['id']) ;
-        $dados_usuario = $dadosPerfil[0] ;
+        $dados_usuario = $dadosPerfil[0];
     }
 
 

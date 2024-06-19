@@ -68,5 +68,16 @@ class Campeonato{
         }
         return $numero;
     }
+
+    public function lerCamps($id){
+        $sql = $this->pdo->prepare("SELECT * FROM torneios WHERE torneioId = '$id' ORDER BY id DESC limit 20");
+        $sql->execute();
+        $result = $sql->fetchAll();
+        if($result){
+            return $result;
+        }else{
+            return false;
+        }
+
+    }
 }
-?>
