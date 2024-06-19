@@ -39,14 +39,11 @@ class Cadastro{
                     $this->erro = $this->erro .  "O sobrenome não pode ser um número";
                 }
             }
-            if(($key == "senha") != ($key =="senha2")){
-                $this->erro = $this->erro . "As senhas não coincidem ";
-            }
-
             
             if ($this->erro == ""){
                 //NENHUM ERRO
                 $this->criarUsuario($dados);
+                return;
             }else{
                 return $this->erro;
             }

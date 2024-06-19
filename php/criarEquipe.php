@@ -58,21 +58,20 @@ if($_SERVER['REQUEST_METHOD'] == 'POST'){
     <section class="secao">
         <div class="container">
             <div id="edit">
-                <div class="criarEquipe">
-                    <!--Formulario de criação de equipe-->
-                    <form action="" method="post" >
+                <h2>CRIAR EQUIPE</h2>
+                <!--Formulario de criação de equipe-->
+                <form action="" method="post" >
 
-                        <div class="input">
-                            <label>Nome da equipe:</label>
-                            <input value="" type="text" name="nomeEquipe" required>
-                        </div>
+                    <div class="input">
+                        <label>Nome da equipe:</label>
+                        <input value="" type="text" name="nomeEquipe" required>
+                    </div>
 
-                        <div class="foto">
+                    <div class="foto">
 
-                        <button type="submit" class="btn">Criar Equipe</button>
+                    <button type="submit" class="btn">Criar Equipe</button>
 
-                    </form>
-                </div>
+                </form>
             </div>
         </div>
     </section>

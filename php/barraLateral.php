@@ -10,10 +10,10 @@
 
 <nav class="nav">
     <a href="criarEquipe.php">Criar Equipe</a>
+    <a href="criarCampeonato.php">Criar Campeonato</a>
 </nav>
 
 <nav class="nav2">
-    <button>Mensagens</button>
     <a href="deslogar.php"><button> Sair  </button></a>
 </nav>
 

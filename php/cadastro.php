@@ -10,7 +10,7 @@
         $resultado = $cadastro -> validar($_POST);
         
         if($resultado != ""){
-            echo "<Os seguintes erros ocorreram: ". $resultado;
+            echo "<script>alert('$resultado')<script>";
         }else{
             header( "Location: login.php");
         }
@@ -46,16 +46,16 @@
 
                         <div class="input">
                             <span class="icon"><i class='bx bxs-user'></i></span>
-                            <input value="<?php echo $nome ?>" type="text" name="nome" required>
-                            <label>Nome</label>   
+                            <input value="<?php echo $nome ?>" type="text" name="nome" id="nome" required>
+                            <label for="nome">Nome</label>   
                         </div>
                         <div class="input">
                             <span class="icon"><i class='bx bxs-user'></i></span>
-                            <input value="<?php echo $sobrenome ?>" type="text" name="sobrenome" required>
-                            <label>Sobrenome</label>   
+                            <input value="<?php echo $sobrenome ?>" type="text" name="sobrenome" id="sobrenome" required>
+                            <label for="sobrenome">Sobrenome</label>   
                         </div>
                         <div class="chkbox">
-                            <label>Gênero:</label>
+                            <label for="genero">Gênero:</label>
                             <select name="genero" id="genero">
                                 <option value="0">Escolha um gênero</option>
                                 <option value="Masculino">Masculino</option>
@@ -65,19 +65,19 @@
                         </div>                                                                                
                         <div class="input">
                             <span class="icon"><i class='bx bxs-envelope'></i></span>
-                            <input value="<?php echo $email ?>" type="email" name="email" required>
-                            <label>E-mail</label>   
+                            <input value="<?php echo $email ?>" type="email" name="email" id="email" required>
+                            <label for="email">E-mail</label>   
                         </div>
                         
                         <div class="input">
                             <span class="icon"><i class='bx bxs-lock-alt'></i></span>
-                            <input type="password" name="senha" required>
-                            <label>Senha</label>   
+                            <input type="password" name="senha" id="senha" required>
+                            <label for="senha">Senha</label>   
                         </div>
                         <div class="input">
                             <span class="icon"><i class='bx bxs-lock-alt'></i></span>
-                            <input type="password" name="senha2" required>
-                            <label>Confirme a Senha</label>   
+                            <input type="password" name="senha2" id="senha2" required>
+                            <label for="senha2">Confirme a Senha</label>   
                         </div>
 
                         <div class="lembrarEsqueci">
