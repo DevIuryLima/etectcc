@@ -63,7 +63,7 @@
         include("barraLateral.php");
         ?>
 
-        <!-- Área de posts e campeonatos -->
+        <!-- Área de campeonatos -->
         <div>
             <textarea name="post" id="post" placeholder="..."></textarea>
             <input id="btnPost" type="submit" value="Postar">

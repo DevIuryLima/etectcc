@@ -20,56 +20,41 @@ class Campeonato{
             # codigo...
             if(empty($valor)){
                 $this->erro .= $key . "não preenchido!<br>" ;
-            }
-
-            if($key == "modalidade"){
-                if (is_numeric($valor)){
-                    $this->erro = $this->erro .  "O sobrenome não pode ser um número";
-                }
-            }
-
-            if($key == "nomeCamp"){
-                if (is_numeric($valor)){
-                    $this->erro = $this->erro .  "O nome não pode ser um número<br>";
-                }
-            }
-            
-            if ($this->erro == ""){
+            }elseif ($this->erro == ""){
                 //NENHUM ERRO
-                $this->criarCampeonato($dados, $_SESSION['champions_id']);
+                $this->criarCampeonato($dados);
+                return;
             }else{
                 return $this->erro;
             }
         }
     }
 
-    public function criarCampeonato($dados, $organizador){
+    public function criarCampeonato($dados){
         $organizador = $_SESSION['champions_id'];
         $nome = $dados['nomeCamp'];
         $modalidade = $dados['modalidade'];
         $data = $dados['dataCamp'];
-        $campId = $this->criarCampId();
-        $campUrl = "Campeonato". $campId;
+        $torneioId = $this->criarCampId();
+        $torneioUrl = "Campeonato". $torneioId;
         $descricao = $dados['descricao'];
         $premio = $dados['premio'];
         $participantes = $dados['participantes'];
 
-        $sql = "INSERT INTO usuarios SET nome= :n, torneioId= :ti, data_torneio= :dt, torneioUrl= :tu, descricao= :d, premio= :p, participantes = :pa";
+        $sql = "INSERT INTO torneios SET nome= :n, torneioId= :ti, data_torneio= :dt, torneioUrl= :tu, organizador= :o, descricao= :d, modalidade=:m, premio= :p, participantes = :pa";
         $sql = $this->pdo-> prepare ($sql);
 
-        $sql->bindValue(":m", $modalidade);
-        $sql->bindValue("dt", $data);
         $sql->bindValue(":n",  $nome);
-        $sql->bindValue(":ti", $campId);
-        $sql->bindValue(":tu", $campUrl);
-        $sql->bindValue(":p", $premio);
+        $sql->bindValue(":ti", $torneioId);
+        $sql->bindValue("dt", $data);
+        $sql->bindValue(":tu", $torneioUrl);
+        $sql->bindValue(":o", $organizador);
         $sql->bindValue(":d",  $descricao);
+        $sql->bindValue(":m", $modalidade);
+        $sql->bindValue(":p", $premio);
         $sql->bindValue(":pa", $participantes);
-        
-
 
         $ok = $sql -> execute ();
-
         return $ok;
     }
     private function criarCampId(){

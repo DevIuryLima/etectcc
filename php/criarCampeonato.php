@@ -25,6 +25,19 @@ header("Location:login.php");
 die();
 }
 
+if($_SERVER['REQUEST_METHOD'] == 'POST'){
+    echo "<pre>";
+    print_r($_POST);
+    echo "</pre>";
+    $torneio = new Campeonato();
+    $resultado = $torneio -> validar($_POST);
+    
+    if($resultado != ""){
+        echo "<script>alert('$resultado')<script>";
+    }else{
+        echo "<script>alert('Torneio criado com sucesso!')</script>";
+    }
+}
 ?>
 <!DOCTYPE html>
 
@@ -42,14 +55,12 @@ die();
         ?>
 
         <!-- Formulário criação de camponato -->
-        <header>
-            <h1>CRIAR CAMPEONATO</h1>
-        </header>
 
         <div id='edit'>
+            <header>
+                <h1>CRIAR CAMPEONATO</h1>
+            </header>
             <form action="" method="post">
-
-                <input type="hidden" name="action" value="createTournamentSubmission">
 
                 <label for="modalidade">Modalidade:</label>
                 <input type="text" name="modalidade" id="modalidade"><br>

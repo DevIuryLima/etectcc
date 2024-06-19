@@ -8,3 +8,4 @@ require("Login.class.php");
 require("Post.class.php");
 require("Usuario.class.php");
 require("Perfil.class.php");
+require("Campeonato.class.php");
