@@ -26,74 +26,65 @@
     }
 
     //Ler posts do banco
+    $post = new Post();
     $erro="";
     if(isset($_GET['id'])){
-        $post = new Post();
         $row = $post->lerPostEspecifico($_GET['id']);
         if(!$row){
             $erro= 'Post não encontrado!';
+        }else{
+            if($row['usuarioId'] != $_SESSION['champions_id']){
+                $erro = "<h3>Você não tem permissão para realizar esta ação!</h3>";
+            }
         }
     }else{
         $erro= 'Post não encontrado!';
     }
 
+    //SE ALGO FOI POSTADO
+    if($_SERVER['REQUEST_METHOD'] == "POST"){
+        $post->deletarPost($_POST['postId']);
+        header("Location: perfil.php");
+    }
 ?>
 
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
-    <link rel="stylesheet" href="../css/perfil.css">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Deletar Post</title>
 </head>
 <body>
 
 <div class="container">
-    <header class="cab">
-
-        <!-- Barra do topo -->
-        <form action="/pesquisar">
-            <input type="text" name="pesquisa" placeholder="Digite sua pesquisa">
-            <button type="submit">Pesquisar</button>
-        </form> 
-
-        <nav class="nav">
-            <a href="index.php">Inicio</a>
-            <a href="amigos.php">Amigos</a>
-            <a href="#">Equipes</a>
-            <a href="#">Campeonatos</a>
-        </nav>
-
-        <nav class="nav2">
-            <button>Mensagens</button>
-            <a href="deslogar.php"><button> Sair  </button></a>
-        </nav>
-
-    </header>
-
-        <!-- Barra Lateral -->
-        <?php
-        include("barraLateral.php");
-        ?>
-        
-        <!-- Formulário de posts -->
-        <div id="form_post">
-            <form method="post">
-                <h2>DELETAR POST</h2><br>
-                Tem certeza que deseja deletar este post?
-                <br><br><br>
-                    <?php 
-                    echo $row['post']."<br>"; 
-                    if (file_exists($row['Img'])){
-                    $postImg = $row['Img'];
-                    echo "<img src= '$postImg' style='max-width:60%;max-height:60%'>";
-                    };?>
-                <br><br>
-                <input id="btnPost" type="submit" value="Deletar">
-            </form>
-        </div>
+    <!-- Barra Lateral -->
+    <?php
+    include("barraLateral.php");
+    ?>
     
+    <!-- Formulário de apagar post -->
+    <div id="postDelete">
+        <form method="post">
+            <h2>DELETAR POST</h2><br>
+            <?php if($erro != ""){
+                echo $erro;
+            }else{
+            echo "Tem certeza que deseja deletar este post? <br><br><br>"; 
+            
+            $user = new Usuario();
+            $rowUsuario = $user->lerUsuario($row['usuarioId']);
+            include("post_deletar.php");
+            echo "<input type='hidden' name='postId' value='$row[postId]'>
+            <input id='btnDelete' type='submit' value='Deletar'>";
+            }
+            ?>
+            
+            <br><br>
+
+        </form>
+    </div>
+</div>  
 
 </body>
 </html>

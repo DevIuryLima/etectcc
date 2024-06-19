@@ -51,19 +51,17 @@
             
         }
 
-        public function editarPerfil($dados, $imagem){
-            $updateArquivos = "UPDATE usuarios SET nome = :n, sobrenome=:sn, imagem = :img, interesse= :i, biografia = :b WHERE usuarioId = :ui";
+        public function editarPerfil($dados, $id){
+            $updateArquivos = "UPDATE usuarios SET nome = :n, sobrenome=:sn, interesse= :i, biografia = :b WHERE usuarioId = :ui";
                 $id = $dados['usuarioId'];
                 $nome = $dados['nome'];
                 $sobrenome = $dados['sobrenome'];
-                $imagem = $dados['imagem'];
                 $interesse = $dados['interesse'];
                 $biografia = $dados['biografia'];
                 $sql = $this->pdo->prepare($updateArquivos);
                 $sql->bindValue(':ui', $id);
                 $sql->bindValue(':n', $nome);
                 $sql->bindValue(':sn', $sobrenome);
-                $sql->bindValue(':img', $imagem);
                 $sql->bindValue(':i', $interesse);
                 $sql->bindValue(':b', $biografia);
                 $sql->execute();

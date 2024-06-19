@@ -34,60 +34,36 @@
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
+    <link rel="stylesheet" href="../css/amigos.css">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Página de Amigos</title>
 </head>
 <body>
 
 <div class="container">
-    <header class="cab">
+    <!-- Barra Lateral -->
+    <?php
+    include("barraLateral.php");
+    ?>
 
-        <!-- Barra do topo -->
-        <form action="/pesquisar">
-            <input type="text" name="pesquisa" placeholder="Digite sua pesquisa">
-            <button type="submit">Pesquisar</button>
-        </form> 
+    <!-- Área de amigos -->
 
-        <nav class="nav">
-            <a href="perfil.php">Inicio</a>
-            <a href="amigos.php">Amigos</a>
-            <a href="#">Equipes</a>
-            <a href="#">Campeonatos</a>
-        </nav>
-
-        <nav class="nav2">
-            <button>Mensagens</button>
-            <a href="deslogar.php"><button> Sair  </button></a>
-        </nav>
-
-    </header>
-
-        <!-- Barra Lateral -->
-        <?php
-        include("barraLateral.php");
-        ?>
-
-        <!-- Área de amigos -->
-
-        <div id="posts">
-            <div>
-                <img>
-            </div>
-            <div>
-                <div>
+    <div id="amigos">
+        <div>
+            <div class="amigo">
                 <?php
-                        if($amigos){
-                            foreach($amigos as $rowAmigo){
-                                #codigo...
-                                include("usuario.php");
-                            }
+                    if($amigos){
+                        foreach($amigos as $rowAmigo){
+                            #codigo...
+                            include("usuario.php");
                         }
-                        
-                    ?>
-                </div>
+                    }
+                    
+                ?>
             </div>
         </div>
-
     </div>
+</div>
+
 </body>
 </html>

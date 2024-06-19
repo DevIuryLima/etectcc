@@ -67,61 +67,61 @@
 <body>
 
 <div class="container">
-    <header class="cab">
-
-        <!-- Barra do topo -->
-        <form action="/pesquisar">
-            <input type="text" name="pesquisa" placeholder="Digite sua pesquisa">
-            <button type="submit">Pesquisar</button>
-        </form> 
-
-        <nav class="nav">
-            <a href="index.php">Inicio</a>
-            <a href="amigos.php">Amigos</a>
-            <a href="equipes.php">Equipes</a>
-            <a href="campeonatos.php">Campeonatos</a>
-        </nav>
-
-        <nav class="nav2">
-            <button>Mensagens</button>
-            <a href="deslogar.php"><button> Sair  </button></a>
-        </nav>
-
-    </header>
-
-        <!-- Barra Lateral -->
-        <?php
+    <!-- Barra Lateral -->
+    <?php
         include("barraLateral.php");
-        ?>
+    ?>
 
-        <!-- Formulário de posts -->
-        <div id="form_post">
-            <form method="post" enctype="multipart/form-data">
-            <textarea name="post" id="post" placeholder="..."></textarea>
-            <input type="file" name="file">
-            <input id="btnPost" type="submit" value="Postar">
-            </form>
-        </div>
-    
-        <!-- Área de posts -->
-        <div id="area_posts">
-            <div>
-                <div>
+    <!-- Formulário de posts -->
+    <div id="form_post">
+        <div class="postar">
+            <div class="corpo">   
+                <div class="img">
                     <?php
-                        if($posts){
-                            foreach($posts as $row){
-                                #codigo...
-                                $usuario = new Usuario();
-                                $rowUsuario = $usuario->lerUsuario($row['usuarioId']);
-
-                                include("post.php");
-                            }
+                        $imagem ="";
+                        if($dados_usuario['genero'] == "Masculino"){
+                        $imagem = "../img/user_male.jpg";
+                         }elseif($dados_usuario['genero'] == "Feminino"){
+                         $imagem = "../img/user_female.jpg";
+                        }else {
+                        $imagem = "../img/avatarpadrao.png";
                         }
-                        
+                         if(file_exists($dados_usuario['imagem'])){
+                         $imagem = $dados_usuario['imagem'];
+                        }
                     ?>
                 </div>
+                <form method="post" enctype="multipart/form-data">
+                    <textarea name="post" id="post" placeholder="..."></textarea>
+                
+                    <div class="rodape">  
+                        <div class="foto"> 
+                            <input type="file" name="foto" id="img">
+                            <label for="img">Foto</label>
+                        </div>
+                        <div class="foto"> 
+                            <input type="submit" id="post">
+                            <label for="post">Publicar</label>
+                        </div>
+                    </div>  
+                </form>
+            </div>
+            <div id="posts">
+                <?php
+                    if($posts){
+                        foreach($posts as $row){
+                            #codigo...
+                            $usuario = new Usuario();
+                            $rowUsuario = $usuario->lerUsuario($row['usuarioId']);
+
+                            include("post.php");
+                        }
+                    }
+                    
+                ?>
             </div>
         </div>
-
+    </div>
+</div>
 </body>
 </html>

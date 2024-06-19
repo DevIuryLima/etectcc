@@ -1,4 +1,5 @@
 <?php
+//BUSCA A IMAGEM DOS AUTORES DOS POSTS
     $img ="";
     if(file_exists($dados_usuario['imagem'])){
         $img = $dados_usuario['imagem'];
@@ -12,6 +13,7 @@
         }
     }
 ?>
+    <!-- DEFINE A IMAGEM DOS AUTORES DOS POSTS -->
 <a href="perfil.php?id=<?php echo $rowUsuario['usuarioId'];?>" style="text-decoration: none; color: white;">
     <div class="imgAutorPost">
         <img id="amigo_img" src="<?php echo $img ?>" style="width: 150px; height: 150px; border-radius: 50px; margin-top: 20px;">
@@ -46,7 +48,11 @@
     ?>
     <a href="">Curtir</a> 
     <a href="">Comentar</a> 
-    <a href="editPost.php">Editar</a> <a href="deletarPost.php?id=<?php echo $row['postId'];?>">Deletar</a>
+    <?php 
+    $posts = new Post ;
+    if($posts->autorPost($row['postId'], $_SESSION['champions_id'])){
+        echo "<a href='editPost.php'>Editar</a> <a href='deletarPost.php?id=$row[postId]'>Deletar</a>";
+        } ?>
     <?php echo $row['data']; ?>
 
 </div>

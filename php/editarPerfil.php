@@ -51,12 +51,8 @@
                 $tamanhoPermitido = (1024 * 1024) * 3;
                 if($_FILES['file']['size'] <= $tamanhoPermitido){
 
-                    $nome= $_POST['nome'];
-                    $sobrenome= $_POST['sobrenome'];
-                    $interesse= $_POST['interesse'];
-                    $biografia= addslashes($_POST['biografia']);
                     $usuarioId = $dados_usuario['usuarioId'];
-                    $query = "UPDATE usuarios SET imagem = '$filename', nome= '$nome', sobrenome='$sobrenome', interesse='$interesse', biografia='$biografia' WHERE usuarioId = '$usuarioId' limit 1";
+                    $query = "UPDATE usuarios SET imagem = '$filename' WHERE usuarioId = '$usuarioId' limit 1";
                     $conexao = new Conexao();
                     $conexao->salvarDb($query);
                         
@@ -66,12 +62,26 @@
                     echo "<script>alert('Imagem muito grande, máximo de 3MB')</script>";
                     echo "</div>";
                 }
-            }
+            }else{            echo "<div>";
+                echo "<script>alert('Formato de imagem inválido')</script>";
+                echo "</div>";}
         }
+        }elseif($_POST['nome'] != $dados_usuario['nome'] ||
+        $_POST['sobrenome'] != $dados_usuario['sobrenome'] ||
+        $_POST['interesse'] != $dados_usuario['interesse'] ||
+        $_POST['biografia'] != $dados_usuario['biografia']
+        ){
+            $nome= addslashes($_POST['nome']);
+            $sobrenome= addslashes($_POST['sobrenome']);
+            $interesse= addslashes($_POST['interesse']);
+            $biografia= addslashes($_POST['biografia']);
+            $usuarioId = $dados_usuario['usuarioId'];
+            $query = "UPDATE usuarios SET  nome= '$nome', sobrenome='$sobrenome', interesse='$interesse', biografia='$biografia' WHERE usuarioId = '$usuarioId' limit 1";
+            $conexao = new Conexao();
+            $conexao->salvarDb($query);
+            header("Location: index.php");
         }else{
-            echo "<div>";
-            echo "<script>alert('Formato de imagem inválido')</script>";
-            echo "</div>";}
+}
     }
     
         
@@ -83,46 +93,24 @@
 <head>
     <meta charset="UTF-8">
     <link rel="stylesheet" href="../css/editar.css">
-    <link rel="stylesheet" href="../css/lateral.css">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Editar Perfil</title>
 </head>
 <body>
 
 <div class="container">
-    <header class="cab">
-
-        <!-- Barra do topo -->
-        <form action="/pesquisar">
-            <input type="text" name="pesquisa" placeholder="Digite sua pesquisa">
-            <button type="submit">Pesquisar</button>
-        </form> 
-
-        <nav class="nav">
-            <a href="index.php">Inicio</a>
-            <a href="amigos.php">Amigos</a>
-            <a href="#">Equipes</a>
-            <a href="#">Campeonatos</a>
-        </nav>
-
-        <nav class="nav2">
-            <button>Mensagens</button>
-            <a href="deslogar.php"><button> Sair  </button></a>
-        </nav>
-
-    </header>
-
-        <!-- Barra Lateral -->
-        <?php
-        include("barraLateral.php");
-        ?>
-        <!-- Formulário de edit -->
-        <div id="edit">
-            <form method="post" enctype="multipart/form-data">
-                <div class="foto"> <input type= "file" name="file" id="foto">
-                <label for="foto">Editar foto de Perfil</label>
-               
-                </div>
+    <!-- Barra Lateral -->
+    <?php
+    include("barraLateral.php");
+    ?>
+    <!-- Formulário de edit -->
+    <div id="edit">
+        <form method="post" enctype="multipart/form-data">
+            <div class="foto"> 
+            <input type= "file" name="file" id="img">
+            <label for="img">Editar foto de Perfil</label>
+            
+            </div>
 
             <div class="input">
                 <input type="name" name="nome" id="nome" value="<?php echo $dados_usuario['nome'] ?>" required>
@@ -140,17 +128,14 @@
             </div>
 
             <div class="input">
-            <div class="input">
                 <input type="text" name="biografia" id="bio" value="<?php echo $dados_usuario['biografia'] ?>" required>
                 <label for="bio">Sobre Mim</label>   
-            </div>
             </div>
 
             <button type="submit" class="btnatt">Atualizar Informações</button>
 
-            </form>
-        </div>
-
+        </form>
+    </div>
 
 </body>
 </html>

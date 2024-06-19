@@ -40,27 +40,6 @@
     
 }
 
-.nav .btnLogin-popup { /*link "Entrar"*/
-    position: relative;
-    background: transparent;
-    border: none;
-    outline: none;
-    font-size: 19px;
-    color: white;
-    font-weight: 500;
-    cursor: pointer;
-}
-
-.nav .btnLogin-popup::before { /*botão "Entrar"*/
-    content: '';
-    position: absolute;
-    left: 0;
-    bottom: -4px;
-    width: 100px;
-    height: 2px;
-    background: white;
-    opacity: .85;
-}
 
 .secao { /*toda a seção/pagina*/
     min-height: 100vh;
@@ -88,55 +67,10 @@
     justify-content: center;
     flex-direction: column;
     padding: 0 40px;
-    opacity: 0;
-    pointer-events: none;
-}
-
-.painel.active-popup {/*para surgir pop-up formulario*/
     opacity: 1;
-    pointer-events: auto;
-}
-
-.fechar { /* "x" pra fechar o formulario*/
-    position: absolute;
-    top: 0;
-    right: 0;
-    width: 45px;
-    height: 45px;
-    background: transparent;
-    cursor: pointer;
-    display: flex;
-    justify-content: center;
-}
-
-.fechar i {/*icone do "x"*/
-    font-size: 42px;
-    color: white;
 }
 
 
-.painel .caixaLogin { /*area do login/registro*/
-    width: 100%; 
-}
-
-
-/*daqui até em baixo, trabalhar com as func de esconder formulario
-*/
-.painel .formLogin {
-    display: block;
-}
-
-.painel.active .formLogin {
-    display: none;
-}
-
-.painel .formInsc {
-    display: none;
-}
-
-.painel.active .formInsc {
-    display: block;
-}
 /*
 daqui até em cima, trabalhar com as func de esconder formulario*/
 

@@ -57,61 +57,34 @@
 </head>
 <body>
 
-<div class="container">
-    <header class="cab">
-
-        <!-- Barra do topo -->
-        <form action="/pesquisar">
-            <input type="text" name="pesquisa" placeholder="Digite sua pesquisa">
-            <button type="submit">Pesquisar</button>
-        </form> 
-
-        <nav class="nav">
-            <a href="index.php">Inicio</a>
-            <a href="amigos.php">Amigos</a>
-            <a href="#">Equipes</a>
-            <a href="#">Campeonatos</a>
-        </nav>
-
-        <nav class="nav2">
-            <button>Mensagens</button>
-            <a href="deslogar.php"><button> Sair  </button></a>
-        </nav>
-
-    </header>
-
-        <!-- Barra Lateral -->
-        <?php
-        include("barraLateral.php");
-        ?>
-        
-        <!-- Formulário de posts -->
-        <div id="form_post">
-            <form method="post">
-            <textarea name="post" id="post" placeholder="..."></textarea>
-            <input id="btnPost" type="submit" value="Postar">
-            </form>
-        </div>
+    <!-- Barra Lateral -->
+    <?php
+    include("barraLateral.php");
+    ?>
     
-        <!-- Área de posts -->
-        <div id="area_posts">
-            <div>
-                <div>
-                    <?php
-                        if($posts){
-                            foreach($posts as $row){
-                                #codigo...
-                                $usuario = new Usuario();
-                                $rowUsuario = $usuario->lerUsuario($row['usuarioId']);
+    <!-- Formulário de posts -->
+    <div id="form_post">
+        <form method="post">
+        <textarea name="post" id="post" placeholder="..."></textarea>
+        <input id="btnPost" type="submit" value="Postar">
+        </form>
+    </div>
 
-                                include("post.php");
-                            }
-                        }
-                        
-                    ?>
-                </div>
-            </div>
-        </div>
+    <!-- Área de posts -->
+    <div id="area_posts">
+        <?php
+            if($posts){
+                foreach($posts as $row){
+                    #codigo...
+                    $usuario = new Usuario();
+                    $rowUsuario = $usuario->lerUsuario($row['usuarioId']);
+
+                    include("post.php");
+                }
+            }
+            
+        ?>
+    </div>
 
 </body>
 </html>

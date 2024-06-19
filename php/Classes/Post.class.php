@@ -58,7 +58,7 @@ class Post{
             return false;
         }
         
-        $sql = $this->pdo->prepare("SELECT * FROM posts WHERE postId = '$postId' ORDER BY id limit 1");
+        $sql = $this->pdo->prepare("SELECT * FROM posts WHERE postId = '$postId' limit 1");
         $sql->execute();
         $result = $sql->fetchAll();
         if($result){
@@ -67,8 +67,36 @@ class Post{
             return false;
         }
 
-    }
+    }    
+    public function deletarPost($postId){
 
+        if(!is_numeric($postId)){
+            return false;
+        }
+        
+        $sql = $this->pdo->prepare("DELETE FROM posts WHERE postId = :pi limit 1");
+        $sql->bindValue(":pi", $postId);
+        $sql->execute();
+    }    
+    
+    public function autorPost($postId, $autorId){
+
+        if(!is_numeric($postId)){
+            return false;
+        }
+        
+        $sql = $this->pdo->prepare("SELECT * FROM posts WHERE postId = :pi limit 1");
+        $sql->bindValue(":pi", $postId);
+        $sql->execute();
+        $resultado = $sql->fetchAll();
+        if(is_array($resultado)){
+            if($resultado[0]['usuarioId'] == $autorId){
+                return true;
+            }
+        return false;
+        }
+    }
+    
     private function criarPostId(){
         $aleatorio = rand(4,9);
         $numero = "";

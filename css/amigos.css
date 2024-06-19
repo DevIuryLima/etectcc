@@ -1,0 +1,52 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+    body {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    }
+
+    .container {
+    min-height: 100vh;
+    background: url('../img/amigos.gif');
+    background-size: contain;
+    background-repeat: repeat;
+    }
+
+    #amigos {
+      position: fixed;
+      top: 0;
+      right: -1%;
+      width: 40%;
+      height: 100%;
+      background: transparent;
+      backdrop-filter: blur(15px);
+      box-shadow: -1px 0 10px rgba(0, 0, 0, .2);
+      border-left: 2px solid rgba(255, 255, 255, .1);
+      border-radius: 10px;
+      z-index: 1;
+      display: flex;
+      justify-content: center;
+      flex-direction: column;
+      padding: 0 40px;
+      color: white;
+      z-index: 0;
+      align-items: center;
+  }
+
+      .boxamg:hover {
+        transform: scale(1.1); /* Aumenta a escala da div em 10% */
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.5); /* Sombra mais escura quando focado */
+      }
+
+      .boxamg:not(:hover) {
+        transform: scale(0.5); /* Reduz a escala da div para 50% */
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.2); /* Sombra normal quando não focado */
+      }
+
+#amigo_img {
+  width: 150px;
+  height: 150px;
+}
+
